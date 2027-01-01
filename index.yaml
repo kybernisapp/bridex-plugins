@@ -82,12 +82,14 @@ plugins:
   - name: e2b-blender
     title: Blender (E2B)
     kind: integration
-    description: Agents build and render 3D scenes in Blender, in the cloud.
-    agent_notes: The first call on an E2B account builds its sandbox template there — a few minutes, once; later calls start in seconds.
-    version: 0.2.7
-    repo: https://github.com/nik-devs/bridex-plugin-e2b-blender
+    description: Agents build and render 3D scenes in Blender, in the cloud or on your own Mac.
+    agent_notes: "The first call on an E2B account builds its sandbox template there — a few minutes, once; later calls start in seconds. A new scene opens on an own Mac with a GPU when one is set up and has room, otherwise in the cloud without a GPU: the first answer says which. On a Mac, scripts reach the internet only over HTTP(S), through the proxy in https_proxy."
+    version: 0.5.0
+    repo: https://github.com/kybernisapp/bridex-plugin-e2b-blender
     ref: main
-    commit: a7a129f6092396b38e8b53fcb1f1ed36139ea84a
+    # A commit that changes template/template.mjs (Blender or its MCP) needs the
+    # same versions on the own Macs first, or every scene goes to the cloud.
+    commit: 7ccbf8ac3693417be0e6ebffdadd15886760b451
     permissions:
       network: true
       llm: false
@@ -184,3 +186,16 @@ plugins:
       network: true
       llm: false
       page: true
+  - name: emulators
+    title: Android emulators
+    kind: integration
+    description: Agents test Android apps on emulators from a shared Simlock pool.
+    agent_notes: "emulator_open gives one emulator and a shell command in which plain adb reaches it; emulator_close gives it back. When all are taken, the agent waits in a queue and is woken. Needs the address of a Simlock gateway and an agent token in Settings → Plugins; agents never see the token."
+    version: 0.1.1
+    repo: https://github.com/kybernisapp/bridex-plugin-emulators
+    ref: main
+    commit: b0300c3e63761df1a0471f145b2686d36b2ee4fc
+    min_bridex: 0.1.2487
+    permissions:
+      network: true
+      llm: false
