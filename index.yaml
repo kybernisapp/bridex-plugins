@@ -45,10 +45,10 @@ plugins:
     kind: integration
     description: Sends heavy jobs like renders to Google Cloud and wakes the agent when they finish.
     agent_notes: Cloud Run Jobs workers routed by op name; the worker calls back and the agent wakes in its session. GCP-resident (metadata auth).
-    version: 0.6.2
+    version: 0.7.2
     repo: https://github.com/nik-devs/bridex-plugin-runners-gate
     ref: main
-    commit: a936fd7a43dfbfce63c52c5c6ed968fb7ae3f46d
+    commit: a82a58b952902aae6a16148fac259a67be4e7c6d
     permissions:
       network: true
       llm: false
@@ -116,10 +116,10 @@ plugins:
       voice-cloning: eleven_run POST /v1/voices/add (clone from samples), POST /v1/voice-changer/{voice_id} (speech to speech), POST /v1/text-to-voice/design
       audio-separation: eleven_run POST /v1/audio-isolation (a voice out of noise), POST /v1/music/stem-separation (stems)
       music: eleven_music; sound effects — eleven_sfx
-    version: 0.5.0
+    version: 0.6.1
     repo: https://github.com/nik-devs/bridex-plugin-elevenlabs
     ref: main
-    commit: d748a2d3e50d66d924d7c784d9a81d37571ecad3
+    commit: ede9695c71b91fa4d87fcadf25d2fa69eee5c180
     permissions:
       network: true
       llm: false
@@ -128,10 +128,10 @@ plugins:
     kind: integration
     description: Agents deploy and run services on Railway — projects, databases, deploys, logs, variables, domains.
     agent_notes: The key is RAILWAY_API_TOKEN in Settings → Integrations → Railway — an account or workspace token, not a project token. Agents never see it — every call runs the bundled CLI with it inside the plugin.
-    version: 0.2.0
+    version: 0.2.1
     repo: https://github.com/nik-devs/bridex-plugin-railway
     ref: main
-    commit: 159be88bb328ef667d16f5e7a7cc09084110d5fe
+    commit: 70c7c461b442b24b45ed2f6423a1813a0a447855
     permissions:
       network: true
       llm: false
@@ -153,14 +153,14 @@ plugins:
     title: Video editing
     kind: integration
     description: Agents edit video — reels, captions, titles, transitions, music — as HTML/CSS/GSAP compositions rendered to MP4, with fast libass captions, any font and reference analysis.
-    agent_notes: HyperFrames projects for designed video (video_new, video_hf with check, snapshot, compare, catalog and add — 448 blocks — measure and beats, video_render in the background); video_captions burns plain speech captions in one ffmpeg pass (karaoke-highlight with highlight_mode cumulative keeps the words already said tinted); video_fonts adds any font and checks glyph coverage; video_fetch takes a reference by its link; video_setup installs the official HyperFrames skills. Transcripts, voices and cut-outs come from the APIs, not from local models.
-    version: 0.1.3
+    agent_notes: HyperFrames projects for designed video (video_new, video_hf with check, snapshot, compare, catalog and add — 448 blocks — measure and beats, video_render in the background); video_captions burns plain speech captions in one ffmpeg pass (karaoke-highlight with highlight_mode cumulative keeps the words already said tinted); video_fonts adds any font and checks glyph coverage; video_fetch takes a reference by its link; video_setup installs the official HyperFrames skills; video_index indexes raw footage for an edit — every few seconds judged by the decision model (framing, speech, laughter, motion, picture, usable, what `about` names) into a JSON index, about $0.05 an hour, in the background. Transcripts, voices and cut-outs come from the APIs, not from local models.
+    version: 0.2.0
     repo: https://github.com/nik-devs/bridex-plugin-video-editing
     ref: main
-    commit: 33203ae1d9785876f9c3b6a18143553206020be5
+    commit: af7c8f6ddce136c97281c74c3f886ae716d7de64
     permissions:
       network: true
-      llm: false
+      llm: true
   - name: loremax
     title: LoreMax
     kind: integration
